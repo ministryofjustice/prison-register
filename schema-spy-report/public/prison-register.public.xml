@@ -210,7 +210,7 @@
             <column ascending="true" name="phone_id"/>
          </index>
       </table>
-      <table name="area" numRows="104" remarks="Areas from NOMIS. Holds both prison areas and geographical areas such as counties, told apart by prison_area. Each belongs to a region." schema="public" type="TABLE">
+      <table name="area" remarks="Areas from NOMIS. Holds both prison areas and geographical areas such as counties, told apart by prison_area. Each belongs to a region." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="Code, for example YORK. [Sensitivity: NONE]" size="12" type="varchar" typeCode="12">
             <child column="area" foreignKey="agency_area_fk" implied="false" onDeleteCascade="false" schema="public" table="agency"/>
             <child column="geographical_area" foreignKey="agency_geographical_area_fk" implied="false" onDeleteCascade="false" schema="public" table="agency"/>
@@ -317,7 +317,7 @@
             <column ascending="true" name="web_address_id"/>
          </index>
       </table>
-      <table name="county_suggestions" numRows="145" remarks="County names offered as suggestions when an address is typed in the registers front end." schema="public" type="TABLE">
+      <table name="county_suggestions" remarks="County names offered as suggestions when an address is typed in the registers front end." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="Code, for example ANGUS. [Sensitivity: NONE]" size="12" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="Description, for example Angus. [Sensitivity: NONE]" size="40" type="varchar" typeCode="12"/>
          <primaryKey column="code" sequenceNumberInPK="1"/>
@@ -502,7 +502,7 @@
             <column ascending="true" name="phone_id"/>
          </index>
       </table>
-      <table name="local_authority" numRows="393" remarks="Local authorities from NOMIS." schema="public" type="TABLE">
+      <table name="local_authority" remarks="Local authorities from NOMIS." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="Code, for example 00AA. [Sensitivity: NONE]" size="12" type="varchar" typeCode="12">
             <child column="local_authority" foreignKey="agency_local_authority_fk" implied="false" onDeleteCascade="false" schema="public" table="agency"/>
             <child column="local_authority" foreignKey="approved_premises_local_authority_fk" implied="false" onDeleteCascade="false" schema="public" table="approved_premises"/>
@@ -814,7 +814,7 @@
             <column ascending="true" name="code"/>
          </index>
       </table>
-      <table name="subarea" numRows="76" remarks="Probation sub-areas from NOMIS, each within an area. Used by probation offices." schema="public" type="TABLE">
+      <table name="subarea" remarks="Probation sub-areas from NOMIS, each within an area. Used by probation offices." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="Code, for example CITY. [Sensitivity: NONE]" size="12" type="varchar" typeCode="12">
             <child column="subarea" foreignKey="probation_office_subarea_fk" implied="false" onDeleteCascade="false" schema="public" table="probation_office"/>
          </column>
@@ -828,7 +828,7 @@
             <column ascending="true" name="code"/>
          </index>
       </table>
-      <table name="town_suggestions" numRows="1729" remarks="Town names offered as suggestions when an address is typed in the registers front end." schema="public" type="TABLE">
+      <table name="town_suggestions" remarks="Town names offered as suggestions when an address is typed in the registers front end." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="Code, for example 10001. [Sensitivity: NONE]" size="12" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="Description, for example Wadhurst. [Sensitivity: NONE]" size="40" type="varchar" typeCode="12"/>
          <primaryKey column="code" sequenceNumberInPK="1"/>
