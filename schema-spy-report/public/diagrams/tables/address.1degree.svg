@@ -74,12 +74,12 @@
 <text text-anchor="start" x="249" y="-66.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">country_in_welsh</text>
 <polygon fill="none" stroke="#000000" points="406,-59.2 406,-81.2 467,-81.2 467,-59.2 406,-59.2"/>
 <text text-anchor="start" x="408.994" y="-66.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[16]</text>
-<polygon fill="#ffffff" stroke="transparent" points="229,-40.2 229,-59.2 303,-59.2 303,-40.2 229,-40.2"/>
-<polygon fill="none" stroke="#000000" points="229,-40.2 229,-59.2 303,-59.2 303,-40.2 229,-40.2"/>
+<polygon fill="#ffffff" stroke="transparent" points="229,-40.2 229,-59.2 322,-59.2 322,-40.2 229,-40.2"/>
+<polygon fill="none" stroke="#000000" points="229,-40.2 229,-59.2 322,-59.2 322,-40.2 229,-40.2"/>
 <text text-anchor="start" x="232" y="-46.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 1</text>
-<polygon fill="#ffffff" stroke="transparent" points="303,-40.2 303,-59.2 406,-59.2 406,-40.2 303,-40.2"/>
-<polygon fill="none" stroke="#000000" points="303,-40.2 303,-59.2 406,-59.2 406,-40.2 303,-40.2"/>
-<text text-anchor="start" x="358.3807" y="-46.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">126 rows</text>
+<polygon fill="#ffffff" stroke="transparent" points="322,-40.2 322,-59.2 406,-59.2 406,-40.2 322,-40.2"/>
+<polygon fill="none" stroke="#000000" points="322,-40.2 322,-59.2 406,-59.2 406,-40.2 322,-40.2"/>
+<text text-anchor="start" x="396.8862" y="-46.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
 <polygon fill="#ffffff" stroke="transparent" points="406,-40.2 406,-59.2 467,-59.2 467,-40.2 406,-40.2"/>
 <polygon fill="none" stroke="#000000" points="406,-40.2 406,-59.2 467,-59.2 467,-40.2 406,-40.2"/>
 <text text-anchor="start" x="448.4053" y="-46.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">0 &gt;</text>
@@ -124,7 +124,7 @@
 <text text-anchor="start" x="11" y="-137.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 5</text>
 <polygon fill="#ffffff" stroke="transparent" points="68,-131.2 68,-150.2 137,-150.2 137,-131.2 68,-131.2"/>
 <polygon fill="none" stroke="#000000" points="68,-131.2 68,-150.2 137,-150.2 137,-131.2 68,-131.2"/>
-<text text-anchor="start" x="89.3807" y="-137.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">171 rows</text>
+<text text-anchor="start" x="89.3807" y="-137.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">173 rows</text>
 <polygon fill="#ffffff" stroke="transparent" points="137,-131.2 137,-150.2 178,-150.2 178,-131.2 137,-131.2"/>
 <polygon fill="none" stroke="#000000" points="137,-131.2 137,-150.2 178,-150.2 178,-131.2 137,-131.2"/>
 <text text-anchor="start" x="159.4053" y="-137.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">5 &gt;</text>

@@ -126,12 +126,12 @@
 <text text-anchor="start" x="30" y="-276.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">success</text>
 <polygon fill="none" stroke="#000000" points="186,-269 186,-291 270,-291 270,-269 186,-269"/>
 <text text-anchor="start" x="189" y="-276.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">bool[1]</text>
-<polygon fill="#ffffff" stroke="transparent" points="10,-250 10,-269 86,-269 86,-250 10,-250"/>
-<polygon fill="none" stroke="#000000" points="10,-250 10,-269 86,-269 86,-250 10,-250"/>
+<polygon fill="#ffffff" stroke="transparent" points="10,-250 10,-269 102,-269 102,-250 10,-250"/>
+<polygon fill="none" stroke="#000000" points="10,-250 10,-269 102,-269 102,-250 10,-250"/>
 <text text-anchor="start" x="13" y="-256.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 0</text>
-<polygon fill="#ffffff" stroke="transparent" points="86,-250 86,-269 186,-269 186,-250 86,-250"/>
-<polygon fill="none" stroke="#000000" points="86,-250 86,-269 186,-269 186,-250 86,-250"/>
-<text text-anchor="start" x="144.4956" y="-256.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">73 rows</text>
+<polygon fill="#ffffff" stroke="transparent" points="102,-250 102,-269 186,-269 186,-250 102,-250"/>
+<polygon fill="none" stroke="#000000" points="102,-250 102,-269 186,-269 186,-250 102,-250"/>
+<text text-anchor="start" x="176.8862" y="-256.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
 <polygon fill="#ffffff" stroke="transparent" points="186,-250 186,-269 270,-269 270,-250 186,-250"/>
 <polygon fill="none" stroke="#000000" points="186,-250 186,-269 270,-269 270,-250 186,-250"/>
 <text text-anchor="start" x="251.4053" y="-256.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">0 &gt;</text>

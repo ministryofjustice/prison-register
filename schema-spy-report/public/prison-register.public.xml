@@ -10,7 +10,7 @@
       <sequence increment="1" name="web_address_id_seq" startValue="1"/>
    </sequences>
    <tables>
-      <table name="address" numRows="126" remarks="Postal addresses of prisons, with Welsh versions for prisons in Wales. Addresses of other agencies are in agency_address." schema="public" type="TABLE">
+      <table name="address" remarks="Postal addresses of prisons, with Welsh versions for prisons in Wales. Addresses of other agencies are in agency_address." schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('address_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="Surrogate key. [Sensitivity: NONE]" size="10" type="serial" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="prison_id" nullable="false" remarks="The prison at this address. References prison.prison_id. [Sensitivity: NONE]" size="6" type="varchar" typeCode="12">
             <parent column="prison_id" foreignKey="address_prison_fk" implied="false" onDeleteCascade="false" schema="public" table="prison"/>
@@ -424,7 +424,7 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table name="flyway_schema_history" numRows="73" remarks="" schema="public" type="TABLE">
+      <table name="flyway_schema_history" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="installed_rank" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="true" remarks="" size="50" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="200" type="varchar" typeCode="12"/>
@@ -633,7 +633,7 @@
             <column ascending="true" name="phone_id"/>
          </index>
       </table>
-      <table name="prison" numRows="171" remarks="Prisons, young offender institutions and similar establishments: one row per prison. New prisons are created in NOMIS and arrive through the sync from NOMIS." schema="public" type="TABLE">
+      <table name="prison" numRows="173" remarks="Prisons, young offender institutions and similar establishments: one row per prison. New prisons are created in NOMIS and arrive through the sync from NOMIS." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="prison_id" nullable="false" remarks="Id of the prison: the NOMIS agency location id, for example MDI. [Sensitivity: NONE]" size="6" type="varchar" typeCode="12">
             <child column="prison_id" foreignKey="address_prison_fk" implied="false" onDeleteCascade="false" schema="public" table="address"/>
             <child column="prison_id" foreignKey="fk_contact_details_to_prison" implied="false" onDeleteCascade="false" schema="public" table="contact_details"/>
@@ -690,7 +690,7 @@
             <column ascending="true" name="prison_id"/>
          </index>
       </table>
-      <table name="prison_operator" numRows="170" remarks="Links each prison to its operator. A prison normally has one row, and the API treats the first one as the current operator." schema="public" type="TABLE">
+      <table name="prison_operator" remarks="Links each prison to its operator. A prison normally has one row, and the API treats the first one as the current operator." schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="prison_id" nullable="false" remarks="The prison. References prison.prison_id. [Sensitivity: NONE]" size="6" type="varchar" typeCode="12">
             <parent column="prison_id" foreignKey="prison_operator_prison_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="prison"/>
          </column>
@@ -702,7 +702,7 @@
             <column ascending="true" name="operator_id"/>
          </index>
       </table>
-      <table name="prison_type" numRows="190" remarks="Types of each prison: one row per prison and type. A prison can have more than one, for example HMP and YOI." schema="public" type="TABLE">
+      <table name="prison_type" remarks="Types of each prison: one row per prison and type. A prison can have more than one, for example HMP and YOI." schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('prison_type_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="Surrogate key. [Sensitivity: NONE]" size="10" type="serial" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="prison_id" nullable="false" remarks="The prison. References prison.prison_id. [Sensitivity: NONE]" size="6" type="varchar" typeCode="12">
             <parent column="prison_id" foreignKey="prison_type_prison_fk" implied="false" onDeleteCascade="true" schema="public" table="prison"/>

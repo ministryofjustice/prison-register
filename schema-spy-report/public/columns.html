@@ -223,18 +223,18 @@
         "comments": "<p>Criminal Justice Integrated Team (CJIT) code from NOMIS. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
-        "tableName": "email_address",
-        "tableFileName": "email_address",
+        "tableName": "court_to_phone",
+        "tableFileName": "court_to_phone",
         "tableType": "Table",
-        "keyClass": "",
-        "keyTitle": "",
-        "name": "value",
-        "type": "varchar",
-        "length": 100,
+        "keyClass": "primaryKey",
+        "keyTitle": "Primary Key",
+        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>phone_id",
+        "type": "int4",
+        "length": 10,
         "nullable": "",
         "autoUpdated": "",
         "defaultValue": "null",
-        "comments": "<p>The email address. Mostly team mailboxes, but a few are a named member of staff&rsquo;s work address. <a href=\"./null\">Sensitivity: STAFF<\/a><\/p>"
+        "comments": "<p>The phone number. References phone_number.id. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
         "tableName": "agency",
@@ -251,18 +251,18 @@
         "comments": "<p>Local authority from NOMIS. References local_authority.code. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
-        "tableName": "court_to_phone",
-        "tableFileName": "court_to_phone",
+        "tableName": "email_address",
+        "tableFileName": "email_address",
         "tableType": "Table",
         "keyClass": "primaryKey",
         "keyTitle": "Primary Key",
-        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>court_id",
-        "type": "varchar",
-        "length": 6,
+        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>id",
+        "type": "serial",
+        "length": 10,
         "nullable": "",
-        "autoUpdated": "",
-        "defaultValue": "null",
-        "comments": "<p>The court. References court.court_id. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
+        "autoUpdated": "√",
+        "defaultValue": "nextval('email_address_id_seq'::regclass)",
+        "comments": "<p>Surrogate key. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
         "tableName": "court_type",
@@ -601,18 +601,18 @@
         "comments": "<p>The prison at this address. References prison.prison_id. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
-        "tableName": "court_to_phone",
-        "tableFileName": "court_to_phone",
+        "tableName": "email_address",
+        "tableFileName": "email_address",
         "tableType": "Table",
-        "keyClass": "primaryKey",
-        "keyTitle": "Primary Key",
-        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>phone_id",
-        "type": "int4",
-        "length": 10,
+        "keyClass": "",
+        "keyTitle": "",
+        "name": "value",
+        "type": "varchar",
+        "length": 100,
         "nullable": "",
         "autoUpdated": "",
         "defaultValue": "null",
-        "comments": "<p>The phone number. References phone_number.id. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
+        "comments": "<p>The email address. Mostly team mailboxes, but a few are a named member of staff&rsquo;s work address. <a href=\"./null\">Sensitivity: STAFF<\/a><\/p>"
     },
     {
         "tableName": "web_address",
@@ -1175,18 +1175,18 @@
         "comments": "<p>Local authority from NOMIS. References local_authority.code. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
-        "tableName": "email_address",
-        "tableFileName": "email_address",
+        "tableName": "court_to_phone",
+        "tableFileName": "court_to_phone",
         "tableType": "Table",
         "keyClass": "primaryKey",
         "keyTitle": "Primary Key",
-        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>id",
-        "type": "serial",
-        "length": 10,
+        "name": "<i class='icon ion-key iconkey' style='padding-left: 5px;'><\/i>court_id",
+        "type": "varchar",
+        "length": 6,
         "nullable": "",
-        "autoUpdated": "√",
-        "defaultValue": "nextval('email_address_id_seq'::regclass)",
-        "comments": "<p>Surrogate key. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
+        "autoUpdated": "",
+        "defaultValue": "null",
+        "comments": "<p>The court. References court.court_id. <a href=\"./null\">Sensitivity: NONE<\/a><\/p>"
     },
     {
         "tableName": "court",
