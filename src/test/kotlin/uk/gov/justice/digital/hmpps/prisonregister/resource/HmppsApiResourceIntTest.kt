@@ -23,6 +23,7 @@ import uk.gov.justice.digital.hmpps.prisonregister.model.AreaRepository
 import uk.gov.justice.digital.hmpps.prisonregister.model.Court
 import uk.gov.justice.digital.hmpps.prisonregister.model.CourtRepository
 import uk.gov.justice.digital.hmpps.prisonregister.model.CourtTypeRepository
+import uk.gov.justice.digital.hmpps.prisonregister.model.DepartmentType
 import uk.gov.justice.digital.hmpps.prisonregister.model.Hospital
 import uk.gov.justice.digital.hmpps.prisonregister.model.HospitalRepository
 import uk.gov.justice.digital.hmpps.prisonregister.model.OtherAgency
@@ -632,6 +633,43 @@ class HmppsApiResourceIntTest : IntegrationTestBase() {
       }
 
       @Test
+      fun `will return the area, region and main contact details of a prison`() {
+        dsl.prison(prisonId = "CPRIS", name = "Contactable Prison", areaCode = "YORK", regionCode = "YOHUM") {
+          phoneNumber(phoneNumber = "01904 555 100")
+          email(emailAddress = "main@justice.gov.uk")
+          department(DepartmentType.OFFENDER_MANAGEMENT_UNIT, phoneNumber = "01904 555 200", emailAddress = "omu@justice.gov.uk")
+          department(DepartmentType.SOCIAL_VISIT, phoneNumber = "01904 555 300", emailAddress = "visits@justice.gov.uk")
+        }
+
+        try {
+          val dto = getAgency("CPRIS")
+
+          assertThat(dto.area?.code).isEqualTo("YORK")
+          assertThat(dto.region?.code).isEqualTo("YOHUM")
+          assertThat(dto.phones).extracting("number").containsExactly("01904 555 100")
+          assertThat(dto.emails).extracting("address").containsExactly("main@justice.gov.uk")
+        } finally {
+          prisonRepository.deleteById("CPRIS")
+        }
+      }
+
+      @Test
+      fun `will not return contact details that belong only to other prison departments`() {
+        dsl.prison(prisonId = "OPRIS", name = "Prison With No Main Contact") {
+          department(DepartmentType.OFFENDER_MANAGEMENT_UNIT, phoneNumber = "01904 555 200", emailAddress = "omu@justice.gov.uk")
+        }
+
+        try {
+          val dto = getAgency("OPRIS")
+
+          assertThat(dto.phones).isEmpty()
+          assertThat(dto.emails).isEmpty()
+        } finally {
+          prisonRepository.deleteById("OPRIS")
+        }
+      }
+
+      @Test
       fun `will return 404 when agency does not exist`() {
         webTestClient.get()
           .uri("/api/agencies/NONE")
@@ -796,6 +834,35 @@ class HmppsApiResourceIntTest : IntegrationTestBase() {
       }
 
       @Test
+      fun `will return the main contact details of each prison`() {
+        dsl.prison(prisonId = "TPRIA", name = "Prison With Phone Only", areaCode = "YORK", regionCode = "YOHUM") {
+          phoneNumber(phoneNumber = "01904 555 600")
+          department(DepartmentType.OFFENDER_MANAGEMENT_UNIT, phoneNumber = "01904 555 700", emailAddress = "omu@justice.gov.uk")
+        }
+        dsl.prison(prisonId = "TPRIB", name = "Prison With Email Only") {
+          email(emailAddress = "main@justice.gov.uk")
+        }
+
+        try {
+          val dtos = getAgenciesByType("PRISON")
+
+          val phoneOnly = dtos.first { it.agencyId == "TPRIA" }
+          assertThat(phoneOnly.area?.code).isEqualTo("YORK")
+          assertThat(phoneOnly.region?.code).isEqualTo("YOHUM")
+          assertThat(phoneOnly.phones).extracting("number").containsExactly("01904 555 600")
+          assertThat(phoneOnly.emails).isEmpty()
+
+          val emailOnly = dtos.first { it.agencyId == "TPRIB" }
+          assertThat(emailOnly.area).isNull()
+          assertThat(emailOnly.region).isNull()
+          assertThat(emailOnly.phones).isEmpty()
+          assertThat(emailOnly.emails).extracting("address").containsExactly("main@justice.gov.uk")
+        } finally {
+          prisonRepository.deleteAllById(listOf("TPRIA", "TPRIB"))
+        }
+      }
+
+      @Test
       fun `will return 400 for an unknown agency type`() {
         webTestClient.get()
           .uri("/api/agencies/type/NOT_A_TYPE")
@@ -873,7 +940,13 @@ class HmppsApiResourceIntTest : IntegrationTestBase() {
         name = "Legacy Prison",
         description = "Legacy Prison Description",
         active = true,
-      ) {}
+        areaCode = "YORK",
+        regionCode = "YOHUM",
+      ) {
+        phoneNumber(phoneNumber = "01904 555 400")
+        email(emailAddress = "legacy@justice.gov.uk")
+        department(DepartmentType.OFFENDER_MANAGEMENT_UNIT, phoneNumber = "01904 555 500")
+      }
     }
 
     @AfterEach
@@ -965,6 +1038,10 @@ class HmppsApiResourceIntTest : IntegrationTestBase() {
         assertThat(dtos).extracting("agencyId").contains("LPRIS")
         val dto = dtos.first { it.agencyId == "LPRIS" }
         assertThat(dto.agencyType).isEqualTo(LegacyAgencyType.PRISON)
+        assertThat(dto.area?.code).isEqualTo("YORK")
+        assertThat(dto.region?.code).isEqualTo("YOHUM")
+        assertThat(dto.phones).extracting("number").containsExactly("01904 555 400")
+        assertThat(dto.emails).extracting("address").containsExactly("legacy@justice.gov.uk")
       }
 
       @Test

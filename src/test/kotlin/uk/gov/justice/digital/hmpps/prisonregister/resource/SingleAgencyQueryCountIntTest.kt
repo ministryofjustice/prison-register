@@ -90,8 +90,10 @@ class SingleAgencyQueryCountIntTest : IntegrationTestBase() {
       email(emailAddress = "yot@justice.gov.uk")
       phoneNumber(phoneNumber = "0113 555 0003")
     }
-    dsl.prison(prisonId = "SQPRI", name = "Single query prison") {
+    dsl.prison(prisonId = "SQPRI", name = "Single query prison", areaCode = AREA, regionCode = REGION) {
       address(addressLine1 = "8 High Street", town = "Leeds", postcode = "LS4 1AA", country = "England")
+      email(emailAddress = "prison@justice.gov.uk")
+      phoneNumber(phoneNumber = "0113 555 0004")
     }
   }
 
@@ -114,7 +116,7 @@ class SingleAgencyQueryCountIntTest : IntegrationTestBase() {
     "SQPRO, PROBATION_OFFICE, 1, 1, 4",
     "SQAPP, APPROVED_PREMISES, 1, 1, 4",
     "SQYOT, YOT, 1, 1, 4",
-    "SQPRI, PRISON, 1, 0, 2",
+    "SQPRI, PRISON, 1, 1, 5",
   )
   fun `single agency lookup uses a fixed number of queries`(agencyId: String, agencyType: String, addresses: Int, phones: Int, maxQueries: Long) {
     statistics.clear()

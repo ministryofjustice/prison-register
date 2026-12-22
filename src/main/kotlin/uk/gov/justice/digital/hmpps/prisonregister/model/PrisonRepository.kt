@@ -21,6 +21,11 @@ interface PrisonRepository :
 
   fun findOneByGpPractice(gpPractice: String): Prison?
 
+  // Loads everything the /api/agencies response needs except contact details in one query (MAPB-1199).
+  // Departments, and the main department's email and phone, load lazily.
+  @EntityGraph(attributePaths = ["area", "region", "addresses"])
+  fun findWithDetailsByPrisonId(prisonId: String): Prison?
+
   @EntityGraph(value = "prison-entity-graph", type = EntityGraph.EntityGraphType.LOAD)
   override fun findById(id: String): Optional<Prison>
 
@@ -30,6 +35,7 @@ interface PrisonRepository :
   @EntityGraph(value = "prison-entity-graph", type = EntityGraph.EntityGraphType.LOAD)
   override fun findAll(): List<Prison>
 
-  @EntityGraph(value = "prison-entity-graph", type = EntityGraph.EntityGraphType.LOAD)
+  // Only used for the /api/agencies responses, so loads the same details as findWithDetailsByPrisonId
+  @EntityGraph(attributePaths = ["area", "region", "addresses"])
   fun findAllByActiveTrue(): List<Prison>
 }

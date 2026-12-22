@@ -42,7 +42,7 @@ Problems people actually hit, and what to do. If you hit a new one and work it o
 | A change to a court, hospital or other agency does not reach NOMIS | Check that `prisoner-to-nomis-update` received the `register.*` event and look for errors in its logs, and in its dead letter queue. Events with source `NOMIS` are ignored on purpose. |
 | A new prison created in NOMIS is missing types, categories, operator or address | Expected. The sync creates a skeleton prison; a central admin completes it in the front end. See [process-flows.md](process-flows.md#creating-a-new-prison). |
 | A caller of `/api/agencies` gets `PRISON` where it expected `INST` | The register uses its own type names. Use `/api/agencies/legacy-type/{nomisCode}` to ask by NOMIS code, and map the type in the caller. |
-| A caller needs a prison's business phone number | The register does not record phone number types, so it cannot say which number is the business line. |
+| A caller needs a prison's business phone number | The register does not record phone number types. Use the prison's main number, which is the one `/api/agencies/{id}`, `/api/agencies/type/PRISON` and `/api/agencies/legacy-type/INST` return. Later changes in NOMIS or DPS are not copied to the other system automatically. |
 
 ## Known issues
 

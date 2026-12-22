@@ -168,8 +168,8 @@ data class AgencyDetailsDto(
   @Schema(description = "Court Type description", example = "Crown Court") val courtTypeDescription: String? = null,
   @Schema(description = "Date made inactive", example = "2023-12-31") val inactiveDate: LocalDate? = null,
   @Schema(description = "Addresses") val addresses: List<AgencyAddressDto>,
-  @Schema(description = "Phone numbers") val phones: List<AgencyPhoneDto>,
-  @Schema(description = "Email addresses") val emails: List<AgencyEmailDto>,
+  @Schema(description = "Phone numbers. For a prison, only its main phone number, not those of departments such as the offender management unit") val phones: List<AgencyPhoneDto>,
+  @Schema(description = "Email addresses. For a prison, only its main email address, not those of departments such as the offender management unit") val emails: List<AgencyEmailDto>,
   @Schema(description = "Area") val area: CodeDescription? = null,
   @Schema(description = "Region") val region: CodeDescription? = null,
 )
