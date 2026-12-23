@@ -2,7 +2,6 @@ package uk.gov.justice.digital.hmpps.prisonregister.service
 
 import jakarta.validation.ValidationException
 import org.springframework.cache.annotation.Cacheable
-import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import uk.gov.justice.digital.hmpps.prisonregister.config.AGENCIES_BY_TYPE_CACHE
@@ -17,6 +16,7 @@ import uk.gov.justice.digital.hmpps.prisonregister.model.ApprovedPremisesReposit
 import uk.gov.justice.digital.hmpps.prisonregister.model.Area
 import uk.gov.justice.digital.hmpps.prisonregister.model.Court
 import uk.gov.justice.digital.hmpps.prisonregister.model.CourtRepository
+import uk.gov.justice.digital.hmpps.prisonregister.model.DepartmentType
 import uk.gov.justice.digital.hmpps.prisonregister.model.EmailAddress
 import uk.gov.justice.digital.hmpps.prisonregister.model.Hospital
 import uk.gov.justice.digital.hmpps.prisonregister.model.HospitalRepository
@@ -93,7 +93,7 @@ class PublicApiService(
     LegacyAgencyType.POLICE_CUSTODY_SUITE -> policeCustodySuiteRepository.findWithDetailsByPoliceCustodySuiteId(agencyId)?.toAgencyDetailsDto()
     LegacyAgencyType.PROBATION_OFFICE -> probationOfficeRepository.findWithDetailsByProbationOfficeId(agencyId)?.toAgencyDetailsDto()
     LegacyAgencyType.APPROVED_PREMISES -> approvedPremisesRepository.findWithDetailsByApprovedPremisesId(agencyId)?.toAgencyDetailsDto()
-    LegacyAgencyType.PRISON -> prisonRepository.findByIdOrNull(agencyId)?.toAgencyDetailsDto()
+    LegacyAgencyType.PRISON -> prisonRepository.findWithDetailsByPrisonId(agencyId)?.toAgencyDetailsDto()
     else -> otherAgencyRepository.findWithDetailsByAgencyId(agencyId)?.toAgencyDetailsDto()
   } ?: throw ItemNotFoundException("Agency $agencyId not found")
 
@@ -244,17 +244,25 @@ private fun ApprovedPremises.toAgencyDetailsDto() = AgencyDetailsDto(
   phones = phoneNumbers.map(PhoneNumber::toAgencyPhoneDto),
 )
 
-private fun Prison.toAgencyDetailsDto() = AgencyDetailsDto(
-  agencyId = prisonId,
-  description = name,
-  longDescription = description,
-  agencyType = LegacyAgencyType.PRISON,
-  active = active,
-  inactiveDate = inactiveDate,
-  addresses = addresses.map(Address::toAgencyAddressDto),
-  emails = emptyList(),
-  phones = emptyList(),
-)
+// Prisons hold contact details for each department. Only the prison's main ones are returned, as the
+// response has no way to say which department a phone number or email address belongs to (MAPB-1199)
+private fun Prison.toAgencyDetailsDto(): AgencyDetailsDto {
+  val mainContact = departments.firstOrNull { it.type == DepartmentType.PRISON }
+
+  return AgencyDetailsDto(
+    agencyId = prisonId,
+    description = name,
+    longDescription = description,
+    agencyType = LegacyAgencyType.PRISON,
+    active = active,
+    inactiveDate = inactiveDate,
+    area = area?.toCodeDescription(),
+    region = region?.toCodeDescription(),
+    addresses = addresses.map(Address::toAgencyAddressDto),
+    emails = listOfNotNull(mainContact?.emailAddress?.toAgencyEmailDto()),
+    phones = listOfNotNull(mainContact?.phoneNumber?.toAgencyPhoneDto()),
+  )
+}
 
 private fun OtherAgency.toAgencyDetailsDto() = AgencyDetailsDto(
   agencyId = agencyId,

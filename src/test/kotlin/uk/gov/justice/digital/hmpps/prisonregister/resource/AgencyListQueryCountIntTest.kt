@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import uk.gov.justice.digital.hmpps.prisonregister.dsl.Root
 import uk.gov.justice.digital.hmpps.prisonregister.integration.IntegrationTestBase
 import uk.gov.justice.digital.hmpps.prisonregister.model.CourtRepository
+import uk.gov.justice.digital.hmpps.prisonregister.model.DepartmentType
+import uk.gov.justice.digital.hmpps.prisonregister.model.PrisonRepository
 import uk.gov.justice.digital.hmpps.prisonregister.model.ProbationOfficeRepository
 
 /**
@@ -31,12 +33,16 @@ class AgencyListQueryCountIntTest : IntegrationTestBase() {
   lateinit var probationOfficeRepository: ProbationOfficeRepository
 
   @Autowired
+  lateinit var prisonRepository: PrisonRepository
+
+  @Autowired
   lateinit var entityManagerFactory: EntityManagerFactory
 
   private val statistics: Statistics by lazy { entityManagerFactory.unwrap(SessionFactory::class.java).statistics }
 
   private val courtIds = (1..AGENCIES).map { "QC%03d".format(it) }
   private val probationOfficeIds = (1..AGENCIES).map { "QP%03d".format(it) }
+  private val prisonIds = (1..AGENCIES).map { "QI%03d".format(it) }
 
   @BeforeEach
   fun setUp() {
@@ -54,12 +60,21 @@ class AgencyListQueryCountIntTest : IntegrationTestBase() {
         phoneNumber(phoneNumber = "0113 555 0000")
       }
     }
+    prisonIds.forEach { id ->
+      dsl.prison(prisonId = id, name = "Query count prison $id", areaCode = "YORK", regionCode = "YOHUM") {
+        address(addressLine1 = "3 High Street", town = "York", postcode = "YO1 1AA", country = "England")
+        email(emailAddress = "$id@justice.gov.uk")
+        phoneNumber(phoneNumber = "01904 555 000")
+        department(DepartmentType.OFFENDER_MANAGEMENT_UNIT, phoneNumber = "01904 555 001", emailAddress = "omu-$id@justice.gov.uk")
+      }
+    }
   }
 
   @AfterEach
   fun tearDown() {
     courtRepository.deleteAllById(courtIds)
     probationOfficeRepository.deleteAllById(probationOfficeIds)
+    prisonRepository.deleteAllById(prisonIds)
   }
 
   @ParameterizedTest(name = "{0} makes a fixed number of queries")
@@ -70,6 +85,9 @@ class AgencyListQueryCountIntTest : IntegrationTestBase() {
     "/api/agencies/type/COURT?activeOnly=false, ROLE_HMPPS_REGISTERS_API__R",
     "/api/agencies/legacy-type/CRT, ROLE_HMPPS_REGISTERS_API__R",
     "/api/agencies/type/PROBATION_OFFICE, ROLE_HMPPS_REGISTERS_API__R",
+    "/api/agencies/type/PRISON, ROLE_HMPPS_REGISTERS_API__R",
+    "/api/agencies/type/PRISON?activeOnly=false, ROLE_HMPPS_REGISTERS_API__R",
+    "/api/agencies/legacy-type/INST, ROLE_HMPPS_REGISTERS_API__R",
   )
   fun `list endpoint makes a fixed number of queries`(path: String, role: String) {
     statistics.clear()

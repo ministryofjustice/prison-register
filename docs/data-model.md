@@ -90,7 +90,9 @@ have two `phone_number` rows. JPA cascade and orphan removal manage their lifeti
 or reuse a row by value.
 
 Phone numbers have **no type**. NOMIS records a phone type (business, fax and so on); the register
-does not. Anything that needs "the business phone number" cannot get it from here yet.
+does not. For a prison's main number, use its `PRISON` department. `/api/agencies/{id}` and the
+`/api/agencies` type lists return that department's phone and email only; the other departments are
+on `/prisons/id/{prisonId}/details`.
 
 ## Things that surprise people
 
